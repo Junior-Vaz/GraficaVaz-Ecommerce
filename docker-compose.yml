@@ -4,18 +4,16 @@
 # (URL absoluta, embutida no bundle em build-time — não usa proxy /api,
 # já que o backend fica noutro domínio/repo).
 #
-# Variáveis (Service → Environment no EasyPanel):
-#   VITE_API_URL    — ex: https://api.gestorprinte.com.br  (sem barra no final)
-#   VITE_TENANT_ID  — id do tenant da Gráfica Vaz no GestorPrint (default: 1)
+# Imagem já vem pronta do GHCR — pipeline `.github/workflows/build.yml`
+# builda e publica a cada push em `main`. O EasyPanel só puxa a imagem,
+# não builda nada aqui (build in-place dava erro nesse ambiente).
 #
-# EasyPanel builda direto desse repositório (usa o Dockerfile daqui, não
-# depende de imagem publicada em registry).
+# Se precisar trocar VITE_API_URL/VITE_TENANT_ID, edita o workflow e
+# deixa o CI rebuildar — são build args (baked no bundle), não dá pra
+# trocar via env var em runtime aqui.
 
 services:
   ecommerce:
-    build:
-      context: .
-      args:
-        VITE_API_URL: ${VITE_API_URL:-https://api.gestorprinte.com.br}
-        VITE_TENANT_ID: ${VITE_TENANT_ID:-3}
+    image: ghcr.io/junior-vaz/graficavaz-ecommerce:latest
+    pull_policy: always
     restart: unless-stopped

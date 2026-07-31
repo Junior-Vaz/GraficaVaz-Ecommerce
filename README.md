@@ -32,8 +32,11 @@ Baked no bundle em build-time (`import.meta.env`), não em runtime:
 
 ## Deploy (Docker / EasyPanel)
 
-O repo já vem com `Dockerfile` (build Node → serve com Nginx) e `docker-compose.yml`. No EasyPanel, aponte o serviço pra este repositório — ele builda direto daqui (sem depender de imagem publicada em registry) e usa as env vars acima como build args.
+Todo push em `main` roda `.github/workflows/build.yml` — builda a imagem e publica em `ghcr.io/junior-vaz/graficavaz-ecommerce:latest`. O `docker-compose.yml` só **puxa** essa imagem pronta (`pull_policy: always`), não builda nada no EasyPanel — evita o build in-place, que não funcionou nesse ambiente.
 
+No EasyPanel: aponte o serviço pra esse `docker-compose.yml`, garanta que o pacote `graficavaz-ecommerce` no GHCR esteja **público** (Package settings → Danger Zone → Change visibility) na primeira vez, e implante.
+
+Pra rodar local sem o CI:
 ```bash
 docker build -t graficavaz-ecommerce --build-arg VITE_API_URL=https://api.gestorprinte.com.br .
 docker run -p 80:80 graficavaz-ecommerce
