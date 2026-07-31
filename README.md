@@ -32,7 +32,7 @@ Baked no bundle em build-time (`import.meta.env`), não em runtime:
 
 ## Deploy (Docker / EasyPanel)
 
-O repo já vem com `Dockerfile` (build Node → serve com Nginx) e `docker-compose.easypanel.yml`. No EasyPanel, aponte o serviço pra este repositório — ele builda direto daqui (sem depender de imagem publicada em registry) e usa as env vars acima como build args.
+O repo já vem com `Dockerfile` (build Node → serve com Nginx) e `docker-compose.yml`. No EasyPanel, aponte o serviço pra este repositório — ele builda direto daqui (sem depender de imagem publicada em registry) e usa as env vars acima como build args.
 
 ```bash
 docker build -t graficavaz-ecommerce --build-arg VITE_API_URL=https://api.gestorprinte.com.br .
