@@ -1,0 +1,22 @@
+# Gráfica Vaz — Ecommerce (storefront estático Vue 3 + Vite)
+#
+# Site público da loja, consumindo a API do GestorPrint via VITE_API_URL
+# (URL absoluta, embutida no bundle em build-time — não usa proxy /api,
+# já que o backend fica noutro domínio/repo).
+#
+# Variáveis (Service → Environment no EasyPanel):
+#   VITE_API_URL    — ex: https://api.gestorprinte.com.br  (sem barra no final)
+#   VITE_TENANT_ID  — id do tenant da Gráfica Vaz no GestorPrint (default: 1)
+#
+# EasyPanel builda direto desse repositório (usa o Dockerfile daqui, não
+# depende de imagem publicada em registry).
+
+services:
+  ecommerce:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-}
+        VITE_TENANT_ID: ${VITE_TENANT_ID:-1}
+    restart: unless-stopped

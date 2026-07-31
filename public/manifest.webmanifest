@@ -1,0 +1,35 @@
+{
+  "name": "Gráfica Vaz — Impressão",
+  "short_name": "Gráfica Vaz",
+  "description": "Impressão de cartões, flyers, banners e convites. Canto do Buriti, Piauí.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0C",
+  "theme_color": "#0B0B0C",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Catálogo",
+      "url": "/catalogo",
+      "description": "Ver todos os produtos"
+    },
+    {
+      "name": "Orçamento",
+      "url": "/orcamento",
+      "description": "Calcular orçamento online"
+    },
+    {
+      "name": "Área do Cliente",
+      "url": "/cliente",
+      "description": "Enviar arquivos e acompanhar pedido"
+    }
+  ]
+}
