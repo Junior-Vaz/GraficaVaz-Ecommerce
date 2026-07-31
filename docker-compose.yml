@@ -15,7 +15,6 @@ services:
   ecommerce:
     build:
       context: .
-      dockerfile: Dockerfile
       args:
         VITE_API_URL: ${VITE_API_URL:-https://api.gestorprinte.com.br}
         VITE_TENANT_ID: ${VITE_TENANT_ID:-3}
